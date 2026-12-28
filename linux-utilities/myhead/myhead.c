@@ -5,26 +5,26 @@
 #include <ctype.h>
 
 void throwArgError(){
-    char argErr[] = "Bad argument!";
+    char argErr[] = "rsh: myhead: bad argument";
     write(2, argErr , sizeof(argErr)-1);
 }
 
 void throwOpenError(){
-    char openErr[] = "Error opening the file!";
+    char openErr[] = "rsh: myhead: error opening file";
     write(2, openErr , sizeof(openErr)-1);
 }
 
 void throwReadError(){
-    char readErr[] = "Error reading the file";
+    char readErr[] = "rsh: myhead: error reading file";
     write(2, readErr, sizeof(readErr)-1);
 }
 void throwWriteError(){
-    char writeErr[] = "Error writing the file";
+    char writeErr[] = "rsh: myhead: error writing file";
     write(2, writeErr, sizeof(writeErr)-1);
 }
 
 void throwCloseError(){
-    char closeErr[] = "Error closing the file!";
+    char closeErr[] = "rsh: myhead: error closing file!";
     write(2, closeErr , sizeof(closeErr)-1);
 }
 

@@ -6,7 +6,7 @@
 
 int run_command(int argc ,char* argv[]){
     if(argc < 1){
-        char msg[] = "Missing command\n";
+        char msg[] = "rsh: runner: bad argument\n";
         write(2, msg, sizeof(msg) - 1);
         return 1;
     }
@@ -14,7 +14,7 @@ int run_command(int argc ,char* argv[]){
     pid_t pid = fork();
 
     if(pid < 0){
-        char msg[] = "Child creation error\n";
+        char msg[] = "rsh: runner: fork failed\n";
         write(2, msg, sizeof(msg) - 1);
         return 1;
     }
@@ -22,7 +22,7 @@ int run_command(int argc ,char* argv[]){
     if(pid == 0){
         execvp(argv[0] , argv);
 
-        char msg[] = "Bad commands\n";
+        char msg[] = "rsh: runner: failed to execute command\n";
         write(2, msg, sizeof(msg) - 1);
 
         _exit(127);
@@ -33,7 +33,7 @@ int run_command(int argc ,char* argv[]){
         pid_t wait_pid = waitpid(pid, &status , 0);
 
         if(wait_pid < 0){
-            char msg[] = "Waiting for child failed\n";
+            char msg[] = "rsh: runner: waitpid failed\n";
             write(2, msg , sizeof(msg)-1);
             return 1;
         }

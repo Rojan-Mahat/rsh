@@ -3,20 +3,20 @@
 #include<unistd.h>
 #include<stdio.h>
 
-
-
-char readError[] = "Error reading commands!\n";
-char LongCommandError[] = "Command is too long!\n";
-char manyArgsError[] = "Too many arguments!\n";
-char returnStatus[] = "Command returned status: ";
-
+const char readError[] = "rsh: failed to read input\n";
+const char LongCommandError[] = "rsh: command too long\n";
+const char manyArgsError[] = "rsh: too many arguments (max 5 tokens)\n";
+const char returnStatus[] = "rsh: command exited with status ";
+const char path_InitError[] = "rsh: warning: PATH initialization failed\n";
 
 
 int main(){
+    if(init_path() == -1)        
+        write(2, path_InitError, sizeof(path_InitError)-1); 
+
     LineReader reader = { .fd = 0};
     char* args[6];
     char out[1024];
-
 
     while(1){
         write(1, "rsh> ", 5);

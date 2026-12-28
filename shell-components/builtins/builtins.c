@@ -4,8 +4,8 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-char argsError[] = "Bad Arguments!\n";
-char cdError[] = "Usage: cd <directory>\n\n";
+char argsError[] = "rsh: bad argument\n";
+char cdError[] = "rsh: cd: failed to change directory\n";
 
 int builtin_cd (int argc, char* argv[]){
     if(argc != 2){

@@ -8,11 +8,11 @@ int main(int argc , char *argv[]){
   int fd[m];
   ssize_t ERROR = 0;
 
-  char openError[] = "Error Opening File\n";
-  char closeError[] = "Error Closing File\n";
+  char openError[] = "rsh: mycat: error opening file\n";
+  char closeError[] = "rsh: mycat: error closing file\n";
 
-  char readError[] = "Error Reading Bytes\n";
-  char displayError[] = "Error Displaying Bytes\n";
+  char readError[] = "rsh: mycat: error reading bytes\n";
+  char displayError[] = "rsh: mycat: error displaying bytes\n";
 
   if(argc == 1){
     fd[0] = 0;

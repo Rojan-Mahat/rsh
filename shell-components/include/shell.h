@@ -47,3 +47,12 @@ int run_command(int argc, char* argv[]);
  */ 
 
 int tokenize(char* str, char* array[]);
+
+
+
+
+/*
+     PATH_RESOLVER
+ */
+
+int init_path(void);
