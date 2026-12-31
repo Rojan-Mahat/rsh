@@ -11,7 +11,7 @@ to explore Linux and operating system fundamentals.
 - Function-pointer-based command dispatch
 - Custom Linux utilities: mycat and myhead
 - Command exit-status and error handling
-- Automatic PATH initialization to locate bundled utilities
+- Automatic PATH initialization to locate custom utilities
 
 ## Building
 
@@ -23,8 +23,6 @@ From the repository root:
 make
 ./build/rsh
 ```
-
-Make builds RSH, mycat, and myhead into the `build/` directory and recompiles only outdated targets. RSH automatically adds its executable directory to PATH so the custom utilities are available regardless of the working directory.
 
 To remove generated build artifacts:
 
